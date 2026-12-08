@@ -51,4 +51,6 @@ két oldal, **Oszlató (MH)** és **Tüntető**, plusz szabad mód. A felhaszná
 ## Tapasztalatok
 - A Python-cserékhez használt horgonyok behúzása eltérhet (1–3 szóköz). Mindig ellenőrizd `assert s.count(a)==1`-gyel.
 - Bonyolult idézőjeles heredocot a shell elutasíthat. Ilyenkor a szkriptet a Write eszközzel írd fájlba.
-- Játékegyensúlyt (sebzés, hullámerősség) csak a felhasználó visszajelzése alapján hangolj.
+- Játékegyensúlyt (sebzés, hullámerősség) csak a felhasználó visszajelzése alapján hangolj. Eddig nincs hangolva: a felhasználó még nem adott konkrét célértéket.
+- Teljesítmény: a HUD-számlálók csak értékváltozáskor írnak a DOM-ba; a rajzolóciklus képkockánként újraépíti és rendezi a szereplőlistát (ha akad, itt van még tartalék).
+- A `.bolt/memory.md` egy másik eszköz (Bolt) memóriája, angolul, ez a fájl a mérvadó.
