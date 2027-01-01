@@ -32,7 +32,7 @@ Andrej Karpathy megfigyelései alapján (multica-ai/andrej-karpathy-skills), ehh
 
 ## Verzió és kiadás
 - **Verziószám:** egyetlen helyen van, az `index.html` elején (`var VER='...'`). **Minden változtatásnál növeld**, különben az app nem frissül.
-- **APK:** a `.github/workflows/android.yml` minden pushra megépíti. A „latest” kiadás csak a `main`/`master` ágról frissül.
+- **APK:** a `.github/workflows/android.yml` csak kézi indításra (Actions → Run workflow) vagy `v*` címkére építi meg. A „latest” kiadás csak a `main`/`master` ágról frissül.
 - **OTA frissítés az APK-ban:**
   - A főmenü Frissítés gombja letölti a csatorna ágán (`CH`, alapból `main`) lévő `index.html`-t (raw.githubusercontent; `main` esetén tartalék: GitHub Pages).
   - A letöltött verzió `localStorage`-be kerül (`crc-ota-html`, `crc-ota-ver`), a boot szkript ezt tölti be, ha újabb a beépítettnél.
@@ -62,3 +62,6 @@ Andrej Karpathy megfigyelései alapján (multica-ai/andrej-karpathy-skills), ehh
 - Játékegyensúlyt (sebzés, hullámerősség) csak a felhasználó visszajelzése alapján hangolj. Eddig nincs hangolva: a felhasználó még nem adott konkrét célértéket.
 - Teljesítmény: a HUD-számlálók csak értékváltozáskor írnak a DOM-ba; a rajzolóciklus képkockánként újraépíti és rendezi a szereplőlistát (ha akad, itt van még tartalék).
 - A `.bolt/memory.md` egy másik eszköz (Bolt) memóriája, angolul, ez a fájl a mérvadó.
+
+## GitHub Actions költség és zárolás
+- **GitHub Actions (2027. január 1.):** a fiók számlázási okból zárolt, a költségkeret 0 USD: workflow nem indul, zöld CI-re a feloldásig ne várj, a helyi tesztek eredményét jelentsd. Szabályok: időkorlát legfeljebb 20 perc, az új push leállítja a régi futást, APK csak `v*` címkére vagy kézi indításra, macOS / Windows csak ha muszáj. Részletek: README, „GitHub Actions költség és zárolás”.

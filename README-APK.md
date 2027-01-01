@@ -23,7 +23,7 @@ A verziószám egy helyen van: az `index.html` elején, `var VER='ÉÉÉÉ.HH.NN
 Minden kiadásnál ezt kell növelni. Ebből tudja az app, hogy van-e újabb.
 
 ## Hogyan készül az APK
-A `.github/workflows/android.yml` minden pushra megépíti az APK-t (GitHub ▸ Actions, kb. 2–8 perc).
+A `.github/workflows/android.yml` csak kézi indításra (Actions → Run workflow) vagy `v*` címkére építi meg az APK-t (GitHub ▸ Actions, kb. 2–8 perc).
 A `main` ágról készült build a „latest” kiadásba is felkerül, a kiadás leírásában a `VER=...` sor az app verziója.
 Új APK-ra csak akkor van szükség, ha az Android-héj változik (pl. ikon, engedélyek, Capacitor-frissítés).
 

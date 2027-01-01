@@ -43,6 +43,20 @@ Billentyűk: nyilak mozgás, Space / 1–9 / 0 akciók, F sörétes, G paprikasp
 - Szintetizált hangok (Web Audio) rezgéssel.
 - Android: Capacitor + GitHub Actions; az app a játékfájlt magától frissíti ([részletek](README-APK.md)).
 
+## GitHub Actions költség és zárolás
+
+> **Figyelem (2027. január 1-jei állapot):** a GitHub-fiók számlázási okból zárolt, a rendezése folyamatban van. Az Actions költségkerete 0 USD, a keret elérésekor a használat leáll. A zárolás alatt egyetlen workflow sem indul: nincs APK-építés, webes kiadás és CI-teszt a GitHubon. Helyben fejleszteni, tesztelni, commitolni és pusholni továbbra is lehet.
+
+Szabályok minden workflow-ra:
+
+1. Minden feladatnak van `timeout-minutes` értéke: 15 vagy 20 perc.
+2. `concurrency` + `cancel-in-progress: true`: az új push leállítja a korábbi futást.
+3. APK csak `v*` címkére vagy kézi indításra (`workflow_dispatch`) épül, commitra nem.
+4. macOS- és Windows-gép csak akkor, ha Linuxon nem megy.
+5. Ugyanaz a teszt ne fusson kétszer ugyanarra a kódra.
+
+A zárolás feloldásáig ne várj zöld CI-re: a helyi tesztek eredményét kell jelenteni. Feloldás után ezt a figyelmeztetést frissíteni kell.
+
 ## Közreműködés
 
 Hibabejelentést és pull requestet szívesen fogadunk, lásd [CONTRIBUTING.md](CONTRIBUTING.md).
